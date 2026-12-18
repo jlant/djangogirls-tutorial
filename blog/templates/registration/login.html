@@ -1,0 +1,86 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+  <div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-4">
+      <h2 class="mb-4 text-center">Log In</h2>
+
+      {% if form.errors %}
+        <div class="alert alert-danger d-flex align-items-center" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          <div>Your username and password didn't match. Please try again.</div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <!-- Username Input Group -->
+        <div class="mb-3">
+          <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-person"></i>
+            </span>
+            <input
+              type="text"
+              name="{{ form.username.html_name }}"
+              id="{{ form.username.id_for_label }}"
+              value="{{ form.username.value|default_if_none:'' }}"
+              class="form-control"
+              placeholder="Enter username"
+              required
+              autofocus
+            >
+          </div>
+        </div>
+
+        <!-- Password Input Group with Eye Toggle -->
+        <div class="mb-4">
+          <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-lock"></i>
+            </span>
+            <input
+              type="password"
+              name="{{ form.password.html_name }}"
+              id="{{ form.password.id_for_label }}"
+              class="form-control"
+              placeholder="Enter password"
+              required
+            >
+            <button
+              class="btn btn-outline-secondary"
+              type="button"
+              id="togglePassword"
+              aria-label="Toggle password visibility"
+            >
+              <i class="bi bi-eye" id="togglePasswordIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <!-- Uses your custom .btn-secondary (#C25100) from blog.css, with ms-0 to reset margin-left -->
+        <button type="submit" class="btn btn-secondary ms-0 w-100">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Log In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("{{ form.password.id_for_label }}");
+    const toggleIcon = document.getElementById("togglePasswordIcon");
+
+    toggleBtn.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      toggleIcon.classList.toggle("bi-eye", !isPassword);
+      toggleIcon.classList.toggle("bi-eye-slash", isPassword);
+    });
+  </script>
+{% endblock %}
