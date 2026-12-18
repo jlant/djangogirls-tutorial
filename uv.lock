@@ -26,7 +26,7 @@ wheels = [
 ]
 
 [[package]]
-name = "djangogirls"
+name = "djangogirls-tutorial"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
